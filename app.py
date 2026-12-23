@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, render_template, request
 
 from categorize import categorize 
 from db import add_expense, get_expenses, init_db
@@ -8,9 +8,17 @@ app = Flask(__name__)
 init_db()
 
 
+
+@app.get("/")
+def home():
+    return render_template("index.html")
+
+
+
 @app.get("/api/expenses")
 def list_expenses():
     return get_expenses()
+
 
 
 @app.post("/api/expenses")
