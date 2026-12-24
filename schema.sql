@@ -40,3 +40,11 @@ INSERT OR IGNORE INTO keywords (keyword, category_id) VALUES
     ('uber eats', 2),
     ('ifood', 2),
     ('mercado', 3);
+
+CREATE TABLE IF NOT EXISTS incomes (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    month TEXT NOT NULL,
+    amount_cents INTEGER NOT NULL,
+    UNIQUE (user_id, month)
+);

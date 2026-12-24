@@ -10,15 +10,17 @@ from db import (
     delete_expense,
     get_categories,
     get_expenses,
+    get_income,
     get_keywords,
     get_summary,
     get_user,
     get_user_by_id,
     init_db,
     set_category,
+    set_income,
     set_password,
 )
-from parse import parse
+from parse import parse, parse_cents
 from translations import TRANSLATIONS
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
@@ -181,7 +183,22 @@ def remove_expense(expense_id):
 
 @app.get("/api/summary")
 def summary():
-    return get_summary(session["user_id"], request.args.get("month"))
+    month = request.args.get("month")
+    data = get_summary(session["user_id"], month)
+    data["income_cents"] = get_income(session["user_id"], month)
+    return data
+
+
+@app.put("/api/income")
+def update_income():
+    data = request.get_json()
+    try:
+        cents = parse_cents(data["amount"].strip())
+    except ValueError:
+        return {"error": get_texts()["income_error"]}, 400
+
+    set_income(session["user_id"], data["month"], cents)
+    return {"ok": True}
 
 
 if __name__ == "__main__":

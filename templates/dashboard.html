@@ -26,6 +26,12 @@
     <h1>{{ t.dashboard }}</h1>
     <label>{{ t.month }} <input type="month" id="month"></label>
     <p id="total"></p>
+    <p id="balance"></p>
+    <form id="income-form">
+      <label>{{ t.income }} <input id="income" inputmode="decimal" placeholder="3500" autocomplete="off" required></label>
+      <button type="submit">{{ t.save }}</button>
+    </form>
+    <div class="chart doughnut" id="income-card" hidden><canvas id="income-chart"></canvas></div>
     <h2>{{ t.by_category }}</h2>
     <div class="chart"><canvas id="category-chart"></canvas></div>
     <h2>{{ t.by_month }}</h2>

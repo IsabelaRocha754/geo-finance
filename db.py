@@ -184,3 +184,25 @@ def get_summary(user_id, month):
         "by_category": [dict(row) for row in by_category],
         "by_month": [dict(row) for row in by_month],
     }
+
+def set_income(user_id, month, amount_cents):
+    conn = get_connection()
+    conn.execute("""
+        INSERT INTO incomes (user_id, month, amount_cents) VALUES (?, ?, ?)
+        ON CONFLICT(user_id, month) DO UPDATE SET amount_cents = excluded.amount_cents
+    """, (user_id, month, amount_cents))
+    conn.commit()
+    conn.close()
+
+
+def get_income(user_id, month):
+    # the most recent income set in this month or before it
+    conn = get_connection()
+    row = conn.execute("""
+        SELECT amount_cents FROM incomes
+        WHERE user_id = ? AND month <= ?
+        ORDER BY month DESC
+        LIMIT 1
+    """, (user_id, month)).fetchone()
+    conn.close()
+    return row["amount_cents"] if row else 0

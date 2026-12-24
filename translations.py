@@ -39,6 +39,11 @@ TRANSLATIONS = {
         "short_password": "Use at least 8 characters",
         "password_mismatch": "The new passwords don't match",
         "password_changed": "Password changed!",
+        "income": "Monthly income",
+        "income_error": "Type only the amount, like 3500",
+        "spent": "Spent",
+        "left": "Left",
+        "over": "Over budget",
         "categories": {},  # the database already has the English names
     },
     "pt": {
@@ -81,6 +86,11 @@ TRANSLATIONS = {
         "short_password": "Use pelo menos 8 caracteres",
         "password_mismatch": "As novas senhas não são iguais",
         "password_changed": "Senha alterada!",
+        "income": "Renda mensal",
+        "income_error": "Digite só o valor, como 3500",
+        "spent": "Gasto",
+        "left": "Sobrou",
+        "over": "Passou da renda",
         "categories": {
             "transport": "transporte",
             "food": "comida",
