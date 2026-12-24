@@ -148,6 +148,12 @@ td button { padding: 0; font-weight: 400; background: none; border: 0; text-deco
 }
 .chart { padding: 1.25rem; background: var(--cream); border: 2px solid var(--ink); }
 
+/* login */
+#login-form { display: grid; gap: 1.25rem; max-width: 360px; margin: 0 auto; }
+#login-form label { display: grid; gap: 0.25rem; font-weight: 700; }
+#login-form button { background: var(--orange); }
+#login-form p { margin: 0; padding: 0.7rem 1rem; color: var(--ink); background: var(--yellow); }
+
 @media (max-width: 600px) {
   nav { flex-wrap: wrap; }
   nav strong { flex-basis: 100%; padding: 0.7rem 1.25rem; border-right: 0; border-bottom: 2px solid var(--ink); }
