@@ -17,7 +17,7 @@ async function loadCategories() {
 
 loadCategories();
 
-function askcategory(expense) {
+function askCategory(expense) {
     const div = document.createElement("div");
 
     for (const category of categories) {
@@ -25,51 +25,49 @@ function askcategory(expense) {
 
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = category.name;
+        button.textContent = categoryName(category.name);
 
         button.addEventListener("click", async () => {
             const response = await fetch(`/api/expenses/${expense.id}`, {
                 method: "PATCH",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({category_id: category.id}),
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ category_id: category.id }),
             });
 
             if (!response.ok) {
-                addMessage("ERROR");
+                addMessage(T.save_error);
                 return;
             }
 
             div.remove();
-            addMessage(`${expense.title} saved as ${category.name}`);
+            addMessage(`${expense.title} ${T.saved_as} ${categoryName(category.name)}`);
         });
-        
+
         div.append(button);
     }
 
     messages.append(div);
 }
 
-
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const response = await fetch("/api/expenses", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({text: input.value}),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: input.value }),
     });
     const data = await response.json();
 
-    if (response.ok === false) {
+    if (!response.ok) {
         addMessage(data.error);
         return;
     }
 
-    const amount = (data.amount_cents / 100).toFixed(2);
-    addMessage(`${data.title}, R$ ${amount}, ${data.category}`);
+    addMessage(`${data.title}, ${money(data.amount_cents)}, ${categoryName(data.category)}`);
     input.value = "";
 
     if (data.category === "uncategorized") {
-        askcategory(data);
+        askCategory(data);
     }
 });

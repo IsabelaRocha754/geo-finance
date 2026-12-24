@@ -49,7 +49,7 @@ def get_user(username):
 
 def get_user_by_id(user_id):
     conn = get_connection()
-    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id)).fetchone()
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
     return row
 

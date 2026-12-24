@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Geo Finance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
+  <script>
+    const T = {{ t|tojson }};
+    const LANG = {{ lang|tojson }} === "pt" ? "pt-BR" : "en-US";
+  </script>
+  <script src="/static/common.js" defer></script>
   <script src="/static/home.js" defer></script>
 </head>
 <body class="home">
   <nav>
     <strong>Geo Finance</strong>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/expenses">Expenses</a>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/logout">Log out</a>
+    <a href="/" aria-current="page">{{ t.home }}</a>
+    <a href="/expenses">{{ t.expenses }}</a>
+    <a href="/dashboard">{{ t.dashboard }}</a>
+    <a href="/logout">{{ t.log_out }}</a>
   </nav>
   <main>
-    <h1>What did you spend today?</h1>
-    <div id="messages" aria-live="polite"></div>
+    <h1>{{ t.question }}, {{ name }}?</h1>
+    <div id="messages" aria-live="polite">{% if note %}<p class="note">{{ note }}</p>{% endif %}</div>
     <form id="expense-form">
-      <input id="expense-input" type="text" placeholder="uber 14.99"
-             aria-label="New expense" autocomplete="off" required>
-      <button type="submit">Add</button>
+      <input id="expense-input" type="text" placeholder="{{ t.example }}"
+             aria-label="{{ t.new_expense }}" autocomplete="off" required>
+      <button type="submit">{{ t.add }}</button>
     </form>
   </main>
 </body>

@@ -1,32 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard | Geo Finance</title>
+  <title>{{ t.dashboard }} | Geo Finance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
+  <script>
+    const T = {{ t|tojson }};
+    const LANG = {{ lang|tojson }} === "pt" ? "pt-BR" : "en-US";
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
+  <script src="/static/common.js" defer></script>
   <script src="/static/dashboard.js" defer></script>
 </head>
 <body class="dashboard">
   <nav>
     <strong>Geo Finance</strong>
-    <a href="/">Home</a>
-    <a href="/expenses">Expenses</a>
-    <a href="/dashboard" aria-current="page">Dashboard</a>
-    <a href="/logout">Log out</a>
+    <a href="/">{{ t.home }}</a>
+    <a href="/expenses">{{ t.expenses }}</a>
+    <a href="/dashboard" aria-current="page">{{ t.dashboard }}</a>
+    <a href="/logout">{{ t.log_out }}</a>
   </nav>
   <main>
-    <h1>Dashboard</h1>
-    <label>Month <input type="month" id="month"></label>
+    <h1>{{ t.dashboard }}</h1>
+    <label>{{ t.month }} <input type="month" id="month"></label>
     <p id="total"></p>
-    <h2>By category</h2>
+    <h2>{{ t.by_category }}</h2>
     <div class="chart"><canvas id="category-chart"></canvas></div>
-    <h2>By month</h2>
+    <h2>{{ t.by_month }}</h2>
     <div class="chart"><canvas id="month-chart"></canvas></div>
 
-    <a class="tag" href="/password">Change password</a>
+    <a class="tag" href="/password">{{ t.change_password }}</a>
   </main>
 </body>
 </html>

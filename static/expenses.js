@@ -4,8 +4,13 @@ const tbody = document.querySelector("#rows");
 async function loadCategories() {
     const response = await fetch("/api/categories");
     for (const category of await response.json()) {
-        filters.elements.category.append(new Option(category.name, category.name))
+        // shows the translated name, but sends the original one to the API
+        filters.elements.category.append(new Option(categoryName(category.name), category.name));
     }
+}
+
+function formatDate(date) {
+    return LANG === "pt-BR" ? date.split("-").reverse().join("/") : date;
 }
 
 async function loadExpenses() {
@@ -15,10 +20,14 @@ async function loadExpenses() {
 
     tbody.replaceChildren();
 
-    for (const expense of expenses)  {
+    for (const expense of expenses) {
         const tr = document.createElement("tr");
-        const amount = (expense.amount_cents / 100).toFixed(2);
-        const cells = [expense.date, expense.title, expense.category, `R$ ${amount}`];
+        const cells = [
+            formatDate(expense.date),
+            expense.title,
+            categoryName(expense.category),
+            money(expense.amount_cents),
+        ];
 
         for (const text of cells) {
             const td = document.createElement("td");
@@ -29,17 +38,17 @@ async function loadExpenses() {
         const td = document.createElement("td");
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = "Delete";
+        button.textContent = T.delete;
 
         button.addEventListener("click", async () => {
-            if (!confirm(`Delete ${expense.title}?`)) return;
+            if (!confirm(`${T.delete} ${expense.title}?`)) return;
 
             const response = await fetch(`/api/expenses/${expense.id}`, {
                 method: "DELETE",
             });
 
             if (!response.ok) {
-                alert("Could not delete");
+                alert(T.delete_error);
                 return;
             }
 

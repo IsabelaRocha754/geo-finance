@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log in | Geo Finance</title>
+  <title>{{ t.log_in }} | Geo Finance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -12,9 +12,9 @@
     <h1>Geo Finance</h1>
     <form id="login-form" method="post">
       {% if error %}<p role="alert">{{ error }}</p>{% endif %}
-      <label>Username <input name="username" autocomplete="username" autocapitalize="none" required></label>
-      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
-      <button type="submit">Log in</button>
+      <label>{{ t.username }} <input name="username" autocomplete="username" autocapitalize="none" required></label>
+      <label>{{ t.password }} <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">{{ t.log_in }}</button>
     </form>
   </main>
 </body>

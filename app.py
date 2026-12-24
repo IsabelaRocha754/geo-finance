@@ -19,6 +19,7 @@ from db import (
     set_password,
 )
 from parse import parse
+from translations import TRANSLATIONS
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
@@ -29,6 +30,23 @@ app.config["SESSION_COOKIE_SECURE"] = os.environ.get("HTTPS_ONLY") == "1"
 init_db()
 
 
+# ---------- language ----------
+
+def get_language():
+    # the browser sends the phone's languages with every request
+    return request.accept_languages.best_match(["pt", "en"], default="en")
+
+
+def get_texts():
+    return TRANSLATIONS[get_language()]
+
+
+@app.context_processor
+def add_texts():
+    # makes {{ t.something }} and {{ lang }} available in every template
+    return {"t": get_texts(), "lang": get_language()}
+
+
 # ---------- login ----------
 
 @app.before_request
@@ -37,7 +55,7 @@ def require_login():
     if request.endpoint in ("login", "static") or "user_id" in session:
         return None
     if request.path.startswith("/api/"):
-        return {"error": "Please log in again"}, 401
+        return {"error": get_texts()["login_again"]}, 401
     return redirect(url_for("login"))
 
 
@@ -51,7 +69,7 @@ def login():
     if user is None or not check_password_hash(
         user["password_hash"], request.form.get("password", "")
     ):
-        return render_template("login.html", error="Wrong username or password"), 401
+        return render_template("login.html", error=get_texts()["wrong_login"]), 401
 
     session.clear()
     session.permanent = True  # stay logged in for 31 days
@@ -64,30 +82,39 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+
 @app.route("/password", methods=["GET", "POST"])
 def change_password():
     if request.method == "GET":
         return render_template("password.html")
 
+    texts = get_texts()
     user = get_user_by_id(session["user_id"])
     current = request.form.get("current", "")
     new = request.form.get("new", "")
 
     if not check_password_hash(user["password_hash"], current):
-        message = "The current password is wrong"
+        message = texts["wrong_password"]
+    elif len(new) < 8:
+        message = texts["short_password"]
     elif new != request.form.get("confirm", ""):
-        message = "The new passwords don't match"
+        message = texts["password_mismatch"]
     else:
         set_password(user["id"], generate_password_hash(new))
-        message = "Password changed!"
+        message = texts["password_changed"]
 
     return render_template("password.html", message=message)
+
 
 # ---------- pages ----------
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    user = get_user_by_id(session["user_id"])
+    note = None
+    if user["username"] == os.environ.get("NOTE_USER") and not get_expenses(user["id"]):
+        note = os.environ.get("NOTE_TEXT")
+    return render_template("index.html", name=user["username"].capitalize(), note=note)
 
 
 @app.get("/expenses")
@@ -125,7 +152,7 @@ def create_expense():
     try:
         title, cents = parse(text)
     except ValueError:
-        return {"error": "Use this format: uber 14.99"}, 400
+        return {"error": get_texts()["format_error"]}, 400
 
     category = categorize(title, get_keywords(session["user_id"]))
     expense_id = add_expense(session["user_id"], title, cents, category)
@@ -142,7 +169,7 @@ def create_expense():
 def update_expense(expense_id):
     data = request.get_json()
     if not set_category(session["user_id"], expense_id, data["category_id"]):
-        return {"error": "Expense not found"}, 404
+        return {"error": get_texts()["not_found"]}, 404
     return {"ok": True}
 
 

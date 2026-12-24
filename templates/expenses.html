@@ -1,33 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expenses | Geo Finance</title>
+  <title>{{ t.expenses }} | Geo Finance</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
+  <script>
+    const T = {{ t|tojson }};
+    const LANG = {{ lang|tojson }} === "pt" ? "pt-BR" : "en-US";
+  </script>
+  <script src="/static/common.js" defer></script>
   <script src="/static/expenses.js" defer></script>
 </head>
 <body class="expenses">
   <nav>
     <strong>Geo Finance</strong>
-    <a href="/">Home</a>
-    <a href="/expenses" aria-current="page">Expenses</a>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/logout">Log out</a>
+    <a href="/">{{ t.home }}</a>
+    <a href="/expenses" aria-current="page">{{ t.expenses }}</a>
+    <a href="/dashboard">{{ t.dashboard }}</a>
+    <a href="/logout">{{ t.log_out }}</a>
   </nav>
   <main>
-    <h1>Expenses</h1>
+    <h1>{{ t.expenses }}</h1>
     <form id="filters">
-      <label>Category
-        <select name="category"><option value="">All</option></select>
+      <label>{{ t.category }}
+        <select name="category"><option value="">{{ t.all }}</option></select>
       </label>
-      <label>From <input type="date" name="from"></label>
-      <label>To <input type="date" name="to"></label>
+      <label>{{ t.from }} <input type="date" name="from"></label>
+      <label>{{ t.to }} <input type="date" name="to"></label>
     </form>
     <table>
       <thead>
-        <tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th></th></tr>
+        <tr><th>{{ t.date }}</th><th>{{ t['title'] }}</th><th>{{ t.category }}</th><th>{{ t.amount }}</th><th></th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
