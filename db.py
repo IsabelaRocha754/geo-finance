@@ -16,12 +16,13 @@ def add_expense(title, amount_cents, category):
     row = conn.execute(
         "SELECT Id FROM categories WHERE name = ?", (category,)
     ).fetchone()
-    conn.execute(
+    cursor = conn.execute(
         "INSERT INTO expenses (title, amount_cents, category_id) VALUES (?, ?, ?)",
         (title, amount_cents, row["id"])
     )
     conn.commit()
     conn.close()
+    return cursor.lastrowid
 
 def get_expenses():
     conn = get_connection()
@@ -34,13 +35,33 @@ def get_expenses():
     conn.close()
     return [dict(row) for row in rows]
 
-if __name__ == "__main__":
-    from parse import parse
-    from categorize import categorize
+def get_keywords():
+    conn = get_connection()
+    rows = conn.execute("""
+        SELECT keywords.keyword, categories.name AS category
+        FROM keywords
+        JOIN categories ON keywords.category_id = categories.id
+    """).fetchall()
+    conn.close()
+    return {row["keyword"]: row["category"] for row in rows}
 
-    init_db()
-    title, cents = parse("yber 14.99")
-    add_expense(title, cents, categorize(title))
+def get_categories():
+    conn = get_connection()
+    rows = conn.execute("SELECT id, name FROM categories").fetchall()
+    conn.close() 
+    return [dict(row) for row in rows]
 
-    for expense in get_expenses():
-        print(expense)
+def set_category(expense_id, category_id):
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT title FROM expenses WHERE Id = ?", (expense_id,)
+    ).fetchone()
+    conn.execute(
+        "UPDATE expenses SET category_id = ? WHERE id = ?", (category_id, expense_id)
+    )
+    conn.execute("""
+        INSERT INTO keywords (keyword, category_id) VALUES (?, ?)
+        ON CONFLICT(keyword) DO UPDATE SET category_id = excluded.category_id
+    """, (row["title"], category_id))
+    conn.commit()
+    conn.close()

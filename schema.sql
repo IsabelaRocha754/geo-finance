@@ -21,7 +21,10 @@ INSERT OR IGNORE INTO categories (id, name) VALUES
     (1, 'transport'),
     (2, 'food'),
     (3, 'groceries'),
-    (4, 'uncategorized');
+    (4, 'uncategorized'),
+    (5, 'leisure'),
+    (6, 'health'),
+    (7, 'home');
 
 INSERT OR IGNORE INTO keywords (keyword, category_id) VALUES
     ('uber', 1),

@@ -7,21 +7,21 @@ KEYWORDS = {
     "mercado": "groceries",
 }
 
-def categorize(title):
-    for keyword in sorted(KEYWORDS, key=len, reverse=True):
+def categorize(title, keywords):
+    for keyword in sorted(keywords, key=len, reverse=True):
         if keyword in title:
-            return KEYWORDS[keyword]
+            return keywords[keyword]
         
-    matches = get_close_matches(title, KEYWORDS.keys(), n=1, cutoff=0.75)
+    matches = get_close_matches(title, keywords.keys(), n=1, cutoff=0.75)
     if matches:
-        return KEYWORDS[matches[0]]
+        return keywords[matches[0]]
 
     return "uncategorized"
 
 
 if __name__ == "__main__":
-    print(categorize("uber"))
-    print(categorize("uber eats"))
-    print(categorize("uber centro"))
-    print(categorize("yber"))
-    print(categorize("xyz"))
+    print(categorize("uber", KEYWORDS))
+    print(categorize("uber eats", KEYWORDS))
+    print(categorize("uber centro",KEYWORDS))
+    print(categorize("yber", KEYWORDS))
+    print(categorize("xyz", KEYWORDS))
