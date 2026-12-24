@@ -1,25 +1,40 @@
 const monthInput = document.querySelector("#month");
 const total = document.querySelector("#total");
 
-function createBarChart(selector) {
+Chart.defaults.font.family = "Lora, Georgia, serif";
+Chart.defaults.color = "#6f6256";
+
+function createBarChart(selector, color) {
     return new Chart(document.querySelector(selector), {
         type: "bar",
-        data: {labels: [], datasets: [{label: "R$", data: []}]},
-        options: {plugins: {legend: {display: false}}},
+        data: {
+            labels: [], 
+            datasets: [{label: "R$", data: [], backgroundColor: color, borderRadius: 6, maxBarThickness: 8}],
+        },
+        options: {
+            plugins: {legend: {display: false}},
+            scales: {x: {grid: {display: false}}, y: {grid: {color: "#e0d4bf"}}},
+        },
     });
 }
 
-function createLineChart(selector) {
+function createLineChart(selector, color) {
     return new Chart(document.querySelector(selector), {
         type: "line",
-        data: {labels: [], datasets: [{label: "R$", data: []}]},
-        options: {plugins: {legend: {display: false}}},
+        data: {
+            labels: [], 
+            datasets: [{label: "R$", data: [], backgroundColor: color, borderRadius: 6}],
+        },
+        options: {
+            plugins: {legend: {display: false}},
+            scales: {x: {grid: {display: false}}, y: {grid: {color: "#e0d4bf"}}},
+        },
     });
 }
 
 
-const categoryChart = createBarChart("#category-chart");
-const monthChart = createLineChart("#month-chart");
+const categoryChart = createBarChart("#category-chart", "#c4673f");
+const monthChart = createLineChart("#month-chart", "#8a9a7b");
 
 async function loadSummary() {
     const response = await fetch(`/api/summary?month=${monthInput.value}`);
