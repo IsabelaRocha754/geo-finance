@@ -25,6 +25,29 @@ async function loadExpenses() {
             td.textContent = text;
             tr.append(td);
         }
+
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Delete";
+
+        button.addEventListener("click", async () => {
+            if (!confirm(`Delete ${expense.title}?`)) return;
+
+            const response = await fetch(`/api/expenses/${expense.id}`, {
+                method: "DELETE",
+            });
+
+            if (!response.ok) {
+                alert("Could not delete");
+                return;
+            }
+
+            loadExpenses();
+        });
+
+        td.append(button);
+        tr.append(td);
         tbody.append(tr);
     }
 }

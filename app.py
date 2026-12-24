@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 
 from categorize import categorize 
-from db import add_expense, get_expenses, init_db, get_categories, get_keywords, set_category, get_summary
+from db import add_expense, get_expenses, init_db, get_categories, get_keywords, set_category, get_summary, delete_expense
 from parse import parse
 
 app = Flask(__name__)
@@ -51,6 +51,13 @@ def summary():
 def update_expense(expense_id):
     data = request.get_json()
     set_category(expense_id, data["category_id"])
+    return {"ok": True}
+
+
+
+@app.delete("/api/expenses/<int:expense_id>")
+def remove_expense(expense_id):
+    delete_expense(expense_id)
     return {"ok": True}
 
 
