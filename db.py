@@ -24,14 +24,29 @@ def add_expense(title, amount_cents, category):
     conn.close()
     return cursor.lastrowid
 
-def get_expenses():
-    conn = get_connection()
-    rows = conn.execute("""
-        SELECT expenses.id, expenses.title, expenses.amount_cents, expenses.created_at, categories.name AS category
+def get_expenses(category=None, date_from=None, date_to=None):
+    query = """
+        SELECT expenses.id, expenses.title, expenses.amount_cents, date(expenses.created_at, '-3 hours') AS date, categories.name AS category
         FROM expenses
         JOIN categories ON expenses.category_id = categories.id
-    """).fetchall()
+        WHERE 1 = 1
+    """
+    params = []
 
+    if category:
+        query += " AND categories.name = ?"
+        params.append(category)
+    if date_from:
+        query += " AND date(expenses.created_at, '-3 hours') >= ?"
+        params.append(date_from)
+    if date_to:
+        query += " AND date(expenses.created_at, '-3 hours') <= ?"
+        params.append(date_to)
+
+    query += " ORDER BY expenses.created_at DESC"
+
+    conn = get_connection()
+    rows = conn.execute(query, params).fetchall()
     conn.close()
     return [dict(row) for row in rows]
 
