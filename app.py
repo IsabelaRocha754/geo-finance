@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, session, url_for
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from categorize import categorize
 from db import (
@@ -13,8 +13,10 @@ from db import (
     get_keywords,
     get_summary,
     get_user,
+    get_user_by_id,
     init_db,
     set_category,
+    set_password,
 )
 from parse import parse
 
@@ -62,6 +64,24 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+@app.route("/password", methods=["GET", "POST"])
+def change_password():
+    if request.method == "GET":
+        return render_template("password.html")
+
+    user = get_user_by_id(session["user_id"])
+    current = request.form.get("current", "")
+    new = request.form.get("new", "")
+
+    if not check_password_hash(user["password_hash"], current):
+        message = "The current password is wrong"
+    elif new != request.form.get("confirm", ""):
+        message = "The new passwords don't match"
+    else:
+        set_password(user["id"], generate_password_hash(new))
+        message = "Password changed!"
+
+    return render_template("password.html", message=message)
 
 # ---------- pages ----------
 

@@ -47,6 +47,18 @@ def get_user(username):
     return row
 
 
+def get_user_by_id(user_id):
+    conn = get_connection()
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id)).fetchone()
+    conn.close()
+    return row
+
+def set_password(user_id, password_hash):
+    conn = get_connection()
+    conn.execute("UPDATE users SET password_hash = ? WHERE id = ?"), (password_hash, user_id)
+    conn.commit()
+    conn.close()
+
 # ---------- categories and keywords ----------
 
 def get_categories():
