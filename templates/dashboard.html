@@ -4,21 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | Geo Finance</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
   <script src="/static/dashboard.js" defer></script>
 </head>
-<body>
-  <nav><a href="/">Home</a> <a href="/expenses">Expenses</a> <a href="/dashboard" aria-current="page">Dashboard</a></nav>
+<body class="dashboard">
+  <nav>
+    <strong>Geo Finance</strong>
+    <a href="/">Home</a>
+    <a href="/expenses">Expenses</a>
+    <a href="/dashboard" aria-current="page">Dashboard</a>
+  </nav>
   <main>
     <h1>Dashboard</h1>
     <label>Month <input type="month" id="month"></label>
     <p id="total"></p>
     <h2>By category</h2>
-    <div style="max-width: 600px"><canvas id="category-chart"></canvas></div>
+    <div class="chart"><canvas id="category-chart"></canvas></div>
     <h2>By month</h2>
-    <div style="max-width: 600px"><canvas id="month-chart"></canvas></div>
+    <div class="chart"><canvas id="month-chart"></canvas></div>
   </main>
 </body>
 </html>

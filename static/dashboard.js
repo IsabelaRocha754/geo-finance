@@ -1,19 +1,30 @@
 const monthInput = document.querySelector("#month");
 const total = document.querySelector("#total");
 
-Chart.defaults.font.family = "Lora, Georgia, serif";
-Chart.defaults.color = "#6f6256";
+Chart.defaults.font.family = '"Bricolage Grotesque", system-ui, sans-serif';
+Chart.defaults.font.size = 14;
+Chart.defaults.color = "#1d1b19";
 
 function createBarChart(selector, color) {
     return new Chart(document.querySelector(selector), {
         type: "bar",
         data: {
-            labels: [], 
-            datasets: [{label: "R$", data: [], backgroundColor: color, borderRadius: 6, maxBarThickness: 8}],
+            labels: [],
+            datasets: [{
+                label: "R$",
+                data: [],
+                backgroundColor: color,
+                borderColor: "#1d1b19",
+                borderWidth: 2,
+                maxBarThickness: 90,
+            }],
         },
         options: {
-            plugins: {legend: {display: false}},
-            scales: {x: {grid: {display: false}}, y: {grid: {color: "#e0d4bf"}}},
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { grid: { color: "#1d1b1922" } },
+            },
         },
     });
 }
@@ -22,19 +33,28 @@ function createLineChart(selector, color) {
     return new Chart(document.querySelector(selector), {
         type: "line",
         data: {
-            labels: [], 
-            datasets: [{label: "R$", data: [], backgroundColor: color, borderRadius: 6}],
+            labels: [],
+            datasets: [{
+                label: "R$",
+                data: [],
+                backgroundColor: color,
+                borderColor: "#1d1b19",
+                borderWidth: 2,
+                maxBarThickness: 90,
+            }],
         },
         options: {
-            plugins: {legend: {display: false}},
-            scales: {x: {grid: {display: false}}, y: {grid: {color: "#e0d4bf"}}},
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { grid: { color: "#1d1b1922" } },
+            },
         },
     });
 }
 
-
-const categoryChart = createBarChart("#category-chart", "#c4673f");
-const monthChart = createLineChart("#month-chart", "#8a9a7b");
+const categoryChart = createBarChart("#category-chart", "#f2592d");
+const monthChart = createLineChart("#month-chart", "#52cc92");
 
 async function loadSummary() {
     const response = await fetch(`/api/summary?month=${monthInput.value}`);
