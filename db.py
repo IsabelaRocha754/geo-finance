@@ -80,3 +80,28 @@ def set_category(expense_id, category_id):
     """, (row["title"], category_id))
     conn.commit()
     conn.close()
+
+def get_summary(month):
+    conn = get_connection()
+    by_category = conn.execute("""
+        SELECT categories.name AS category, SUM(expenses.amount_cents) AS total_cents
+        FROM expenses
+        JOIN categories ON expenses.category_id = categories.id
+        WHERE strftime ('%Y-%m', expenses.created_at, '-3 hours') = ?
+        GROUP BY categories.name
+        ORDER BY total_cents DESC
+    """, (month,)).fetchall()
+
+    by_month = conn.execute("""
+        SELECT strftime('%Y-%m', created_at, '-3 hours') AS month,
+               SUM(amount_cents) AS total_cents
+        FROM expenses
+        GROUP BY month
+        ORDER BY month
+    """).fetchall()
+
+    conn.close()
+    return {
+        "by_category": [dict(row) for row in by_category],
+        "by_month": [dict(row) for row in by_month],
+    }
