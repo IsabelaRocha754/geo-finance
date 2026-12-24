@@ -11,10 +11,27 @@ def init_db():
     conn.executescript(open("schema.sql").read())
     conn.close()
 
+def create_user(username, password_hash):
+    conn = get_connection()
+    conn.execute(
+        "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+        (username, password_hash)
+    )
+    conn.commit()
+    conn.close()
+
+def get_user(username):
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT * FROM users WHERE username = ?", (username,)
+    ).fetchone()
+    conn.close()
+    return row
+
 def add_expense(title, amount_cents, category):
     conn = get_connection()
     row = conn.execute(
-        "SELECT Id FROM categories WHERE name = ?", (category,)
+        "SELECT id FROM categories WHERE name = ?", (category,)
     ).fetchone()
     cursor = conn.execute(
         "INSERT INTO expenses (title, amount_cents, category_id) VALUES (?, ?, ?)",
