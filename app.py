@@ -18,7 +18,7 @@ from db import (
 )
 from parse import parse
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
