@@ -11,12 +11,15 @@ CREATE TABLE IF NOT EXISTS categories (
 
 CREATE TABLE IF NOT EXISTS keywords (
     id INTEGER PRIMARY KEY,
-    keyword TEXT NOT NULL UNIQUE,
-    category_id INTEGER NOT NULL REFERENCES categories(id)
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    keyword TEXT NOT NULL,
+    category_id INTEGER NOT NULL REFERENCES categories(id),
+    UNIQUE (user_id, keyword)
 );
 
 CREATE TABLE IF NOT EXISTS expenses (
     id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
     title TEXT NOT NULL,
     amount_cents INTEGER NOT NULL,
     category_id INTEGER NOT NULL REFERENCES categories(id),
