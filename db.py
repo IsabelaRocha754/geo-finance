@@ -1,11 +1,15 @@
 import sqlite3
 
+from pathlib import Path
+
+BASE = Path(__file__).parent
+
 # (keyword, category_id) pairs that every new account starts with
 DEFAULT_KEYWORDS = [("uber", 1), ("uber eats", 2), ("ifood", 2), ("mercado", 3)]
 
 
 def get_connection():
-    conn = sqlite3.connect("finance.db")
+    conn = sqlite3.connect(BASE / "finance.db")
     conn.row_factory = sqlite3.Row            # lets you use row["title"]
     conn.execute("PRAGMA foreign_keys = ON")  # rejects ids that don't exist
     return conn
@@ -13,7 +17,7 @@ def get_connection():
 
 def init_db():
     conn = get_connection()
-    conn.executescript(open("schema.sql").read())
+    conn.executescript((BASE / "schema.sql").read_text())
     conn.close()
 
 
