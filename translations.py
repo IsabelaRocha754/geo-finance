@@ -101,6 +101,8 @@ TRANSLATIONS = {
             "home": "casa",
             "gifts": "presentes",
             "pets": "pets",
+            "clothes": "roupas",
+            "acessories": "acessórios"
         },
     },
 }

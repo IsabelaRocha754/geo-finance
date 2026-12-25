@@ -33,7 +33,10 @@ INSERT OR IGNORE INTO categories (id, name) VALUES
     (4, 'uncategorized'),
     (5, 'leisure'),
     (6, 'health'),
-    (7, 'home');
+    (7, 'home'),
+    (8, 'clothes'),
+    (9, 'accessories'),
+    (10, 'gifts');
 
 INSERT OR IGNORE INTO keywords (keyword, category_id) VALUES
     ('uber', 1),
