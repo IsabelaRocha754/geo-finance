@@ -102,7 +102,7 @@ TRANSLATIONS = {
             "gifts": "presentes",
             "pets": "pets",
             "clothes": "roupas",
-            "acessories": "acessórios"
+            "accessories": "acessórios"
         },
     },
 }
